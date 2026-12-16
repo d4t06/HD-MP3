@@ -21,7 +21,7 @@ export default function Lyric({ className }: Props) {
 
   if (!audioRef.current) throw new Error("audioRef error");
 
-  const { loading, songLyrics } = useLyricContext();
+  const { loading, songLyrics, baseLyrics } = useLyricContext();
 
   const isOpenLyricTab = useMemo(
     () => isOpenFullScreen && activeTab === "Lyric",
@@ -83,6 +83,13 @@ export default function Lyric({ className }: Props) {
         <>
           {songLyrics.length ? (
             renderItem()
+          ) : baseLyrics ? (
+            <LyricItem
+              status="active"
+              activeColor="text-white"
+              text={baseLyrics}
+              className="whitespace-pre-line leading-loose"
+            />
           ) : (
             <div className="relative w-full h-full">
               <Center>

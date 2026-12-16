@@ -15,7 +15,7 @@ export default function GetSongLyric({ isOpenLyricTabs, children }: Props) {
   const { currentSongData } = useSelector(selectSongQueue);
   const { playStatus } = useSelector(selectAllPlayStatusStore);
 
-  const { setLoading, shouldGetLyric, setSongLyrics } = useLyricContext();
+  const { setLoading, shouldGetLyric, setSongLyrics, setBaseLyrics } = useLyricContext();
 
   const timerId = useRef<number>();
 
@@ -24,7 +24,10 @@ export default function GetSongLyric({ isOpenLyricTabs, children }: Props) {
   const handleGetLyric = async (song: Song) => {
     if (song.lyric_id) {
       const lyric = await getLyric(song);
-      if (lyric) setSongLyrics(JSON.parse(lyric?.lyrics));
+      if (lyric) {
+       setSongLyrics(JSON.parse(lyric?.lyrics || ""));
+       setBaseLyrics(lyric.base)
+      }
     } else {
       await sleep(300);
       setLoading(false);
