@@ -7,7 +7,7 @@ export default function useGetLyric() {
   const { canPlay, setLyrics, shouldGetLyric } = usePlayerContext();
   const { currentSong } = useSongsContext();
 
-  const timerId = useRef<number>();
+  const timerId = useRef<ReturnType<typeof setTimeout>>();
 
   const { loading, getLyric } = useGetSongLyric({});
 

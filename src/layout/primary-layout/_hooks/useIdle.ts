@@ -12,8 +12,8 @@ export default function useIdle(delay: number, isOnMobile: boolean) {
 
   // state
   const [someThingToTrigger, setSomeThingToTriggerIdle] = useState(0);
-  const timerIdFocus = useRef<number>();
-  const timerIdScrollSong = useRef<number>();
+  const timerIdFocus = useRef<ReturnType<typeof setTimeout>>();
+  const timerIdScrollSong = useRef<ReturnType<typeof setTimeout>>();
 
   const handleMouseMove = () => {
     setIdle(false);

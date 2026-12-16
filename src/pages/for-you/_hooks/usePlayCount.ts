@@ -8,7 +8,7 @@ export default function usePlayCount() {
 
   const { pushRecentSong } = usePushRecentSong();
 
-  const timerId = useRef<number>();
+  const timerId = useRef<ReturnType<typeof setTimeout>>();
 
   useEffect(() => {
     if (!currentSong) return;

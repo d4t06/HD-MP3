@@ -7,8 +7,8 @@ type Props = {
 };
 
 export default function useScrollText({ textRef, textWrapperRef, content }: Props) {
-  const autoScrollTimerId = useRef<number>();
-  const unScrollTimerId = useRef<number>();
+  const autoScrollTimerId = useRef<ReturnType<typeof setInterval>>();
+  const unScrollTimerId = useRef<ReturnType<typeof setTimeout>>();
 
   const isOverflow = useRef(false); // prevent unNecessary method call
 

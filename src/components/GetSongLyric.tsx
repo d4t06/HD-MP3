@@ -17,7 +17,7 @@ export default function GetSongLyric({ isOpenLyricTabs, children }: Props) {
 
   const { setLoading, shouldGetLyric, setSongLyrics, setBaseLyrics } = useLyricContext();
 
-  const timerId = useRef<number>();
+  const timerId = useRef<ReturnType<typeof setTimeout>>();
 
   const { getLyric } = useGetSongLyric({ setLoadingFromParent: setLoading });
 
